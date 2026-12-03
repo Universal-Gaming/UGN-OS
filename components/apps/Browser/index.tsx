@@ -324,6 +324,16 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
           setSrcDoc(newSrcDoc);
           prependFileToTitle(newTitle);
         } else {
+          const externalOnly = processedUrl.protocol === "https:" &&
+            /(^|\.)(youtube\.com|youtu\.be|discord\.com|discord\.gg|github\.com|universalgaming\.us|microsoft\.com|microsoft365\.com|office\.com|live\.com|onenote\.com)$/i.test(processedUrl.hostname);
+
+          if (externalOnly) {
+            setSrcDoc('<!doctype html><html lang="en"><meta charset="utf-8"><title>UGN OS Web App</title><body style="background:#10142a;color:#e8f8ff;font:16px system-ui;padding:32px"><h1>UGN OS Web App</h1><p>This service may require a top-level browser for secure sign-in.</p><p>Use the external browser button in the toolbar to continue.</p></body></html>');
+            prependFileToTitle(processedUrl.hostname);
+            setLoading(false);
+            return;
+          }
+
           const addressUrl = PROXIES[proxyState]
             ? await PROXIES[proxyState](processedUrl.href)
             : processedUrl.href;

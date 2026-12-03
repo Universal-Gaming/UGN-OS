@@ -12,6 +12,7 @@ declare global {
     Module: {
       arguments?: string[];
       canvas: HTMLCanvasElement;
+      locateFile?: (file: string, prefix: string) => string;
       postRun: () => void;
       SDL2?: {
         audioContext: AudioContext;
