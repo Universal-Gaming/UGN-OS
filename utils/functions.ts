@@ -26,6 +26,15 @@ import {
 } from "utils/constants";
 import { focusDesktop, focusWithin } from "utils/keyboard";
 
+// Resolve HTTP assets without changing paths in the virtual filesystem.
+export const assetUrl = (url: string): string => {
+  const base = process.env.NEXT_PUBLIC_UGN_BASE_PATH || "";
+  return base && /^\/(?!\/)/.test(url) &&
+    !url.startsWith(`${base}/`) && url !== base
+    ? `${base}${url}`
+    : url;
+};
+
 export const bufferToBlob = (buffer: Buffer, type?: string): Blob =>
   new Blob([buffer as BlobPart], type ? { type } : undefined);
 
@@ -233,7 +242,7 @@ export const blobToBuffer = async (blob?: Blob | null): Promise<Buffer> =>
   blob ? Buffer.from(await blob.arrayBuffer()) : Buffer.from("");
 
 export const fetchBlob = async (url: string): Promise<Blob> =>
-  (await fetch(url)).blob();
+  (await fetch(assetUrl(url))).blob();
 
 export const dataUrlToBuffer = (mimeType: string, dataUrl?: string): Buffer =>
   Buffer.from(dataUrl?.replace(`data:${mimeType};base64,`, "") || "", "base64");
@@ -340,7 +349,7 @@ const loadScript = (
     if (defer) script.defer = true;
     if (asModule) script.type = "module";
     script.fetchPriority = "high";
-    script.src = src;
+    script.src = assetUrl(src);
     script.addEventListener("error", reject, ONE_TIME_PASSIVE_EVENT);
     script.addEventListener("load", resolve, ONE_TIME_PASSIVE_EVENT);
 
@@ -365,7 +374,7 @@ const loadStyle = (
 
     link.rel = "stylesheet";
     link.fetchPriority = "high";
-    link.href = href;
+    link.href = assetUrl(href);
     link.addEventListener("error", reject, ONE_TIME_PASSIVE_EVENT);
     link.addEventListener("load", resolve, ONE_TIME_PASSIVE_EVENT);
 
