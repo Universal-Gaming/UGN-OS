@@ -91,7 +91,7 @@ const Paint: FC<ComponentProcessProps> = ({ id }) => {
 
     if (loaded && contentWindow && !jsPaintInstance) {
       const jsPaint = contentWindow as unknown as JsPaint;
-      if (!jsPaint.systemHooks || typeof jsPaint.file_new !== "function") return;
+      if (!jsPaint.systemHooks || typeof jsPaint.file_new !== "function") return undefined;
       const previousOpenFileDialog = jsPaint.systemHooks.showOpenFileDialog;
       const previousFileNew = jsPaint.file_new;
 

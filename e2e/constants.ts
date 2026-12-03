@@ -273,7 +273,6 @@ export const START_MENU_APPS = [
 ];
 
 export const START_MENU_FOLDERS = {
-  Microsoft: [/^Microsoft Word$/, /^Microsoft Excel$/, /^Microsoft PowerPoint$/, /^Microsoft Outlook$/, /^Microsoft OneDrive$/, /^Microsoft OneNote$/, /^Microsoft Teams$/, /^Microsoft To Do$/, /^Microsoft Calendar$/, /^Microsoft Forms$/, /^Microsoft Copilot$/, /^Microsoft 365$/],
   Emulators: [
     /^BoxedWine$/,
     /^EmulatorJS$/,
@@ -282,6 +281,7 @@ export const START_MENU_FOLDERS = {
     /^Virtual x86$/,
   ],
   Games: [/^ClassiCube$/, /^DX-Ball$/, /^Quake III Arena$/, /^Space Cadet$/],
+  Microsoft: [/^Microsoft Word$/, /^Microsoft Excel$/, /^Microsoft PowerPoint$/, /^Microsoft Outlook$/, /^Microsoft OneDrive$/, /^Microsoft OneNote$/, /^Microsoft Teams$/, /^Microsoft To Do$/, /^Microsoft Calendar$/, /^Microsoft Forms$/, /^Microsoft Copilot$/, /^Microsoft 365$/],
 };
 
 export const TEST_APP_CONTAINER_APP = "Marked";
