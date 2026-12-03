@@ -80,6 +80,32 @@ jobs:
               await page.getByRole('button', {name:'Open HTTPS page in external browser'}).click();
               const args = await page.evaluate(() => window.__ugnOpened);
               if (JSON.stringify(args) !== JSON.stringify(['https://word.cloud.microsoft/','_blank','noopener,noreferrer'])) throw new Error('Unsafe or incorrect external browser action');
+              await page.goto(base + '?app=Browser&url=' + encodeURIComponent('https://github.com/Universal-Gaming?tab=repositories'), {waitUntil:'domcontentloaded'});
+              await page.getByRole('heading', {name:'UGN Repository Explorer'}).waitFor({timeout:30000});
+              await page.goto(base + '?app=Browser&url=' + encodeURIComponent('https://www.youtube.com/@_UniversalGaming'), {waitUntil:'domcontentloaded'});
+              await page.getByRole('textbox', {name:'YouTube video ID'}).fill('M7lc1UVf-VE');
+              await page.getByRole('button', {name:'Play video',exact:true}).click();
+              await page.locator('iframe[title="YouTube video"][src*="M7lc1UVf-VE"]').waitFor({timeout:30000});
+              await page.goto(base + '?app=Browser&url=' + encodeURIComponent('https://discord.universalgaming.us'), {waitUntil:'domcontentloaded'});
+              await page.getByRole('heading', {name:'Discord Community'}).waitFor({timeout:30000});
+              await page.getByRole('textbox', {name:'Discord server ID'}).fill('123456789012345678');
+              await page.getByRole('button', {name:'Show server widget'}).click();
+              await page.locator('iframe[title="Discord server widget"][src*="123456789012345678"]').waitFor({timeout:30000});
+              await page.goto(base + '?app=Paint', {waitUntil:'domcontentloaded'});
+              const canvas = page.frameLocator('iframe[id^="jspaint-"]').locator('canvas.main-canvas');
+              await canvas.waitFor({timeout:45000});
+              const pixelBefore = await canvas.evaluate(c => c.getContext('2d').getImageData(20,20,1,1).data.join(','));
+              await canvas.evaluate(c => { const ctx = c.getContext('2d'); ctx.fillStyle = '#ff0000'; ctx.fillRect(20,20,1,1); });
+              const pixelAfter = await canvas.evaluate(c => c.getContext('2d').getImageData(20,20,1,1).data.join(','));
+              if (pixelBefore === pixelAfter || pixelAfter !== '255,0,0,255') throw new Error('Paint canvas write failed');
+              await page.goto(base + '?app=IRC', {waitUntil:'domcontentloaded'});
+              await page.waitForFunction(() => [...document.querySelectorAll('iframe')].some(frame => {
+                try { return typeof frame.contentWindow?.kiwi?.on === 'function'; } catch { return false; }
+              }), undefined, {timeout:45000});
+              await page.goto(base + '?app=SpaceCadet', {waitUntil:'domcontentloaded'});
+              await page.waitForFunction(() => [...document.querySelectorAll('iframe')].some(frame => {
+                try { return Boolean(frame.contentWindow?.FS && frame.contentWindow?.Module?.canvas); } catch { return false; }
+              }), undefined, {timeout:60000});
             } finally { await browser.close(); }
           })().catch(error => { console.error(error); process.exitCode = 1; });
           JS
