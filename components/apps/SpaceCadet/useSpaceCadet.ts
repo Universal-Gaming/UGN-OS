@@ -5,7 +5,7 @@ import { type EmscriptenFS } from "contexts/fileSystem/useAsyncFs";
 import { useProcess } from "contexts/process";
 import useIsolatedContentWindow from "hooks/useIsolatedContentWindow";
 import { TRANSITIONS_IN_MILLISECONDS } from "utils/constants";
-import { haltEvent, loadFiles } from "utils/functions";
+import { assetUrl, haltEvent, loadFiles } from "utils/functions";
 
 // eslint-disable-next-line @typescript-eslint/no-empty-function
 const noop = (): void => {};
@@ -72,6 +72,7 @@ const useSpaceCadet = ({
 
         newContentWindow.Module = {
           canvas,
+          locateFile: (file: string) => assetUrl(`/Program Files/SpaceCadet/${file}`),
           postRun: () => {
             setLoading(false);
             setContentWindow(newContentWindow);

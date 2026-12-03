@@ -5,6 +5,7 @@ import StyledLoading from "components/system/Apps/StyledLoading";
 import { useProcess, useProcessesActions } from "contexts/process";
 import processDirectory from "contexts/process/directory";
 import { IFRAME_CONFIG } from "utils/constants";
+import { assetUrl } from "utils/functions";
 
 type KiwiIrcClient = {
   on: ((
@@ -50,7 +51,7 @@ const IRC: FC<ComponentProcessProps> = ({ id }) => {
         kiwi: KiwiIrcClient;
       };
 
-      kiwiWindow?.kiwi.on("irc.join", ({ channel }, { name }) =>
+      kiwiWindow.kiwi?.on("irc.join", ({ channel }, { name }) =>
         setChannels((currentChannels) => [
           ...new Set([...currentChannels, `${channel}/${name}`]),
         ])
@@ -97,7 +98,7 @@ const IRC: FC<ComponentProcessProps> = ({ id }) => {
         aria-busy={!loaded || undefined}
         height="100%"
         onLoad={() => setLoaded(true)}
-        src={ircSrc}
+        src={assetUrl(ircSrc)}
         title={windowTitle}
         width="100%"
         {...IFRAME_CONFIG}

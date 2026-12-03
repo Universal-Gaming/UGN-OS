@@ -390,7 +390,8 @@ export const loadFiles = async (
 ): Promise<void> =>
   !files || files.length === 0
     ? Promise.resolve()
-    : files.reduce(async (_promise, file) => {
+    : files.reduce(async (promise, file) => {
+        await promise;
         await (getExtension(file) === ".css"
           ? loadStyle(encodeURI(file), contentWindow)
           : loadScript(encodeURI(file), defer, force, asModule, contentWindow));
