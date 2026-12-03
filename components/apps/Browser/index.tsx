@@ -18,8 +18,8 @@ import {
   Refresh,
   Stop,
 } from "components/apps/Browser/NavigationIcons";
-import UgnWebApp, { isUgnWebApp } from "components/apps/Browser/UgnWebApp";
 import StyledBrowser from "components/apps/Browser/StyledBrowser";
+import UgnWebApp, { isUgnWebApp } from "components/apps/Browser/UgnWebApp";
 import useBookmarkMenu from "components/apps/Browser/useBookmarkMenu";
 import useHistoryMenu from "components/apps/Browser/useHistoryMenu";
 import useProxyMenu, {

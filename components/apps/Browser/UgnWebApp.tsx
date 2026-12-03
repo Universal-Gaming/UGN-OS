@@ -9,7 +9,7 @@ export const isUgnWebApp = (url: URL): boolean =>
   ["youtube.com", "youtu.be", "discord.com", "discord.gg", "discord.universalgaming.us", "github.com", "microsoft.com", "microsoft365.com", "office.com", "live.com", "onenote.com"].some((domain) => matches(url.hostname, domain));
 
 type Repository = {
-  description: string | null;
+  description: null | string;
   full_name: string;
   name: string;
 };
@@ -42,18 +42,19 @@ const UgnWebApp: FC<{ url: string }> = ({ url }) => {
   const [guild, setGuild] = useState("");
   const [guildInput, setGuildInput] = useState("");
   useEffect(() => {
-    if (!github) return;
     const controller = new AbortController();
+    if (github) {
     fetch(`https://api.github.com/users/Universal-Gaming/repos?per_page=100&sort=updated&page=${page}`, { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error("GitHub request failed");
         const data = (await response.json()) as Repository[];
         setRepos(data);
-        setStatus(data.length ? "" : "No more public repositories.");
+        setStatus(data.length > 0 ? "" : "No more public repositories.");
       })
       .catch(() => {
         if (!controller.signal.aborted) setStatus("GitHub is unavailable. Open GitHub to continue.");
       });
+    }
     return () => controller.abort();
   }, [github, page]);
   return (
