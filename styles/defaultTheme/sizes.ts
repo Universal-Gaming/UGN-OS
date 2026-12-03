@@ -58,15 +58,15 @@ const sizes = {
       buttonWidth: "40px",
       chatWidth: 415,
     },
-    blur: "5px",
+    blur: "16px",
     button: {
-      iconSize: "15px",
+      iconSize: "24px",
       width: 36,
     },
     entry: {
       borderSize: "2px",
-      fontSize: "12px",
-      iconSize: "16px",
+      fontSize: "13px",
+      iconSize: "20px",
       maxWidth: "160px",
       peekControlsHeight: 36,
       peekImage: {
