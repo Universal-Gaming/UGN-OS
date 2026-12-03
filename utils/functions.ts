@@ -970,7 +970,7 @@ export const fitImageToDecodeLimit = async (url: string): Promise<string> => {
   await new Promise((resolve) => {
     image.addEventListener("load", resolve, ONE_TIME_PASSIVE_EVENT);
     image.addEventListener("error", resolve, ONE_TIME_PASSIVE_EVENT);
-    image.src = url;
+    image.src = assetUrl(url);
   });
 
   const { naturalHeight, naturalWidth } = image;
@@ -1180,7 +1180,7 @@ export const preloadImage = (
       link.href = href;
     }
   } else {
-    link.href = image;
+    link.href = assetUrl(image);
   }
 
   if (onLoad) link.addEventListener("load", onLoad, ONE_TIME_PASSIVE_EVENT);
@@ -1216,7 +1216,7 @@ export const preloadLibs = (libs: string[] = []): void => {
 
     link.fetchPriority = "high";
     link.rel = "preload";
-    link.href = lib;
+    link.href = assetUrl(lib);
 
     switch (getExtension(lib)) {
       case ".css":
@@ -1261,7 +1261,7 @@ export const jsonFetch = async <T extends Record<string, unknown> | unknown[]>(
   url: string,
   options?: RequestInit
 ): Promise<T> => {
-  const response = await fetch(url, { ...HIGH_PRIORITY_REQUEST, ...options });
+  const response = await fetch(assetUrl(url), { ...HIGH_PRIORITY_REQUEST, ...options });
   const json = (await response.json()) as T;
 
   return json || {};
