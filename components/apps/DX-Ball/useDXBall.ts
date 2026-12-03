@@ -69,7 +69,7 @@ const useDXBall = ({ id, setLoading }: ContainerHookProps): void => {
   useEffect(
     () => () => {
       if (!libLoadingRef.current && closing) {
-        window.DXBall.close();
+        window.DXBall?.close();
         setTimeout(
           () => cleanUpGlobals(DX_BALL_GLOBALS),
           TRANSITIONS_IN_MILLISECONDS.WINDOW

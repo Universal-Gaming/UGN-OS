@@ -49,6 +49,7 @@ import {
   SHORTCUT_EXTENSION,
 } from "utils/constants";
 import {
+  assetUrl,
   getExtension,
   getUrlOrSearch,
   GOOGLE_SEARCH_QUERY,
@@ -141,7 +142,7 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
       const loadLocalSite = (localPath: string, localTitle: string): void => {
         iframeRef.current?.removeAttribute("sandbox");
         changeIframeWindowLocation(
-          `${window.location.origin}${localPath}`,
+          `${window.location.origin}${assetUrl(localPath)}`,
           contentWindow
         );
         prependFileToTitle(localTitle);

@@ -6,6 +6,7 @@ import {
   SUPPORTED_ICON_PIXEL_RATIOS,
 } from "utils/constants";
 import {
+  assetUrl,
   cleanUpBufferUrl,
   createFallbackSrcSet,
   getExtension,
@@ -112,6 +113,8 @@ const Icon: FCWithRef<
 
     try {
       pathname = new URL(currentSrc).pathname;
+      const base = process.env.NEXT_PUBLIC_UGN_BASE_PATH || "";
+      if (base && pathname.startsWith(`${base}/`)) pathname = pathname.slice(base.length);
     } catch {
       // Ignore failure to log failed url
     }
@@ -161,7 +164,7 @@ const Icon: FCWithRef<
                   ? `(min-resolution: ${mediaRatio}x), (-webkit-min-device-pixel-ratio: ${mediaRatio})`
                   : undefined
               }
-              srcSet={srcSet}
+              srcSet={assetUrl(srcSet)}
               type={getMimeType(srcExt)}
             />
           );
@@ -173,14 +176,14 @@ const Icon: FCWithRef<
         onError={onError}
         onLoad={onLoadHandler}
         src={
-          isDynamic ? imageSrc(imgSrc, imgSize, 1, srcExt) : src || undefined
+          assetUrl(isDynamic ? imageSrc(imgSrc, imgSize, 1, srcExt) : src) || undefined
         }
         srcSet={
           !singleSrc && isDynamic
-            ? imageSrcs(imgSrc, imgSize, srcExt, failedUrls) ||
+            ? (imageSrcs(imgSrc, imgSize, srcExt, failedUrls) ||
               (failedUrls.length === 0
                 ? ""
-                : createFallbackSrcSet(imgSrc, failedUrls))
+                : createFallbackSrcSet(imgSrc, failedUrls))).split(", ").map(assetUrl).join(", ")
             : undefined
         }
         {...componentProps}

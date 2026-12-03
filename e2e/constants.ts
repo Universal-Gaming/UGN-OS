@@ -273,6 +273,7 @@ export const START_MENU_APPS = [
 ];
 
 export const START_MENU_FOLDERS = {
+  Microsoft: [/^Microsoft Word$/, /^Microsoft Excel$/, /^Microsoft PowerPoint$/, /^Microsoft Outlook$/, /^Microsoft OneDrive$/, /^Microsoft OneNote$/, /^Microsoft Teams$/, /^Microsoft To Do$/, /^Microsoft Calendar$/, /^Microsoft Forms$/, /^Microsoft Copilot$/, /^Microsoft 365$/],
   Emulators: [
     /^BoxedWine$/,
     /^EmulatorJS$/,
@@ -320,7 +321,7 @@ export const RICH_TEXT_FILE_LABEL_TEXT = "Note.whtml";
 
 export const CLOCK_REGEX = /^(1[0-2]|0?[1-9])(?::[0-5]\d){2}\s?(AM|PM)$/;
 
-export const BASE_APP_TITLE = "daedalOS";
+export const BASE_APP_TITLE = "UGN OS";
 export const BASE_APP_FAVICON = /^\/favicon.ico$/;
 
 export const UNKNOWN_ICON_PATH = "/System/Icons/48x48/unknown.webp";

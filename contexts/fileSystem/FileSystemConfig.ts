@@ -9,7 +9,10 @@ const FileSystemConfig = (writeToMemory = false): FileSystemConfiguration => ({
       options: {
         readable: {
           fs: "HTTPRequest",
-          options: { index: fs9pToBfs() },
+          options: {
+            baseUrl: `${process.env.NEXT_PUBLIC_UGN_BASE_PATH || ""}/`,
+            index: fs9pToBfs(),
+          },
         },
         writable: {
           fs: writeToMemory ? "InMemory" : "IndexedDB",
