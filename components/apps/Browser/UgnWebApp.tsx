@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import { assetUrl } from "utils/functions";
 
 const matches = (host: string, domain: string): boolean =>
   host === domain || host.endsWith(`.${domain}`);
@@ -38,6 +39,7 @@ const UgnWebApp: FC<{ url: string }> = ({ url }) => {
   const [status, setStatus] = useState("Loading public repositories…");
   const [page, setPage] = useState(1);
   const [video, setVideo] = useState("");
+  const [videos, setVideos] = useState<string[]>([]);
   const [videoInput, setVideoInput] = useState("");
   const [guild, setGuild] = useState("");
   const [guildInput, setGuildInput] = useState("");
@@ -57,6 +59,24 @@ const UgnWebApp: FC<{ url: string }> = ({ url }) => {
     }
     return () => controller.abort();
   }, [github, page]);
+  useEffect(() => {
+    const controller = new AbortController();
+    if (youtube || discord) {
+      fetch(assetUrl("/ugn-community.json"), { signal: controller.signal })
+        .then(async (response) => {
+          if (!response.ok) throw new Error("Community metadata unavailable");
+          const data = (await response.json()) as { guild: string; videos: string[] };
+          if (youtube && Array.isArray(data.videos)) {
+            setVideos(data.videos.filter((entry) => /^[\w-]{11}$/.test(entry)));
+          }
+          if (discord && /^\d{17,20}$/.test(data.guild)) setGuild(data.guild);
+        })
+        .catch(() => {
+          // Manual controls remain available.
+        });
+    }
+    return () => controller.abort();
+  }, [discord, youtube]);
   return (
     <Panel aria-label="UGN web application">
       <h2>{github ? "UGN Repository Explorer" : youtube ? "UGN Video Viewer" : discord ? "Discord Community" : "Microsoft Web Application"}</h2>
@@ -77,6 +97,11 @@ const UgnWebApp: FC<{ url: string }> = ({ url }) => {
       )}
       {youtube && (
         <>
+          {videos.map((entry) => (
+            <button key={entry} onClick={() => setVideo(entry)} type="button">
+              <img alt="UGN video thumbnail" src={`https://i.ytimg.com/vi/${entry}/mqdefault.jpg`} width="160" />
+            </button>
+          ))}
           <p>Paste a YouTube video ID to watch an embeddable video inside UGN OS.</p>
           <input aria-label="YouTube video ID" onChange={({ target }) => setVideoInput(target.value)} value={videoInput} />
           <button disabled={!/^[\w-]{11}$/.test(videoInput)} onClick={() => setVideo(videoInput)} type="button">Play video</button>
