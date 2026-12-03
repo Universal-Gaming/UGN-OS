@@ -1,0 +1,5 @@
+[InternetShortcut]
+BaseURL=Browser
+Comment=Open Microsoft OneDrive on the web
+IconFile=/System/Icons/chromium.webp
+URL=https://onedrive.live.com/

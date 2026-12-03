@@ -450,6 +450,21 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
         >
           <Network />
         </Button>
+        <Button
+          onClick={() => {
+            try {
+              const destination = new URL(history[position]);
+              if (destination.protocol === "https:") {
+                window.open(destination.href, "_blank", "noopener,noreferrer");
+              }
+            } catch {
+              // Local files and invalid destinations stay inside UGN OS.
+            }
+          }}
+          {...label("Open HTTPS page in external browser")}
+        >
+          ↗
+        </Button>
       </nav>
       <nav aria-label="Bookmarks">
         {bookmarks.map(({ icon, name, url: bookmarkUrl }) => (

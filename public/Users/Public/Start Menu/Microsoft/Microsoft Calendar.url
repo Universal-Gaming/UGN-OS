@@ -1,0 +1,5 @@
+[InternetShortcut]
+BaseURL=Browser
+Comment=Open Microsoft Calendar on the web
+IconFile=/System/Icons/chromium.webp
+URL=https://outlook.live.com/calendar/
