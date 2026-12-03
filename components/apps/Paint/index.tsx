@@ -15,7 +15,7 @@ import {
   ONE_TIME_PASSIVE_EVENT,
   PICUTRES_PATH,
 } from "utils/constants";
-import { blobToBuffer } from "utils/functions";
+import { assetUrl, blobToBuffer } from "utils/functions";
 
 type JsPaint = {
   close: () => void;
@@ -195,7 +195,7 @@ const Paint: FC<ComponentProcessProps> = ({ id }) => {
           height="100%"
           id={`jspaint-${id}`}
           onLoad={() => setLoaded(true)}
-          src={paintSrc}
+          src={assetUrl(paintSrc)}
           title={windowTitle}
           width="100%"
           {...IFRAME_CONFIG}
