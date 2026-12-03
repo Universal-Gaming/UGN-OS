@@ -1106,6 +1106,7 @@ export const getMimeType = (url: string, ext?: string): string => {
 
 export const isDynamicIcon = (icon?: string): boolean =>
   typeof icon === "string" &&
+  /\.(?:webp|png)$/i.test(icon) &&
   (icon.startsWith(ICON_PATH) ||
     (icon.startsWith(USER_ICON_PATH) && !icon.startsWith(ICON_CACHE)));
 
@@ -1173,11 +1174,11 @@ export const preloadImage = (
 
   if (isDynamicIcon(image)) {
     if (supportsImageSrcSet()) {
-      link.imageSrcset = imageSrcs(image, 48, extension);
+      link.imageSrcset = imageSrcs(image, 48, extension).split(", ").map(assetUrl).join(", ");
     } else {
       const [href] = imageSrc(image, 48, getDpi(), extension).split(" ");
 
-      link.href = href;
+      link.href = assetUrl(href);
     }
   } else {
     link.href = assetUrl(image);

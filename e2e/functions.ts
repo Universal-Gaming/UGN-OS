@@ -146,7 +146,10 @@ export const captureConsoleLogs =
           text.includes(excluded)
         );
 
-      if (!isExcludedMessage) throw new Error(text);
+      if (!isExcludedMessage) {
+        const { url } = msg.location();
+        throw new Error(url ? `${text} (${url})` : text);
+      }
     });
   };
 

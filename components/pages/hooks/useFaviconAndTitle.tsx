@@ -7,6 +7,7 @@ import {
   PACKAGE_DATA,
 } from "utils/constants";
 import {
+  assetUrl,
   getDpi,
   getExtension,
   getMimeType,
@@ -24,7 +25,7 @@ const createFavicon = (favIcon: string): null | React.JSX.Element => {
     ? imageSrc(favIcon, 16, getDpi(), getExtension(favIcon)).split(" ")[0]
     : favIcon;
 
-  return <link href={current} rel="icon" type={getMimeType(current)} />;
+  return <link href={assetUrl(current)} rel="icon" type={getMimeType(current)} />;
 };
 
 export const useFaviconAndTitle = (): {
@@ -77,7 +78,7 @@ export const useFaviconAndTitle = (): {
 
       if (faviconLinkElement instanceof HTMLLinkElement) {
         try {
-          faviconLinkElement.href = FAVICON_BASE_PATH;
+          faviconLinkElement.href = assetUrl(FAVICON_BASE_PATH);
         } catch {
           // Ignore failure to set link href
         }
