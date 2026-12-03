@@ -52,12 +52,33 @@ jobs:
             try {
               const page = await browser.newPage();
               const base = 'http://127.0.0.1:8765/UGN-OS/';
+              await page.addInitScript(() => { window.DEBUG_DISABLE_WALLPAPER = true; });
               await page.goto(base);
               await page.getByRole('navigation', {name:'Taskbar'}).waitFor({timeout:30000});
               for (const asset of ['Program%20Files/jspaint/index.html','Program%20Files/DX-Ball/game.js','.index/fs.9p.json']) {
                 const response = await page.request.get(base + asset);
                 if (!response.ok()) throw new Error(asset + ': ' + response.status());
               }
+              const social = ['UGN YouTube','UGN Discord','UGN Website','UGN GitHub'];
+              for (const name of social) {
+                const shortcut = await page.request.get(base + 'Users/Public/Desktop/' + encodeURIComponent(name) + '.url');
+                if (!shortcut.ok()) throw new Error('Missing shortcut: ' + name);
+                const contents = await shortcut.text();
+                const icon = contents.match(/^IconFile=(.*)$/m)?.[1].trim();
+                if (!icon || !(await page.request.get(base + icon.slice(1))).ok()) throw new Error('Missing icon: ' + name);
+                await page.getByLabel(name, {exact:true}).first().waitFor({timeout:30000});
+              }
+              const apps = ['Word','Excel','PowerPoint','Outlook','OneDrive','OneNote','Teams','To Do','Calendar','Forms','Copilot','365'];
+              for (const name of apps) {
+                const shortcut = await page.request.get(base + 'Users/Public/Start%20Menu/Microsoft/' + encodeURIComponent('Microsoft ' + name) + '.url');
+                if (!shortcut.ok() || !/^URL=https:\/\//m.test(await shortcut.text())) throw new Error('Invalid Microsoft shortcut: ' + name);
+              }
+              await page.goto(base + '?app=Browser&url=' + encodeURIComponent('https://word.cloud.microsoft/'), {waitUntil:'domcontentloaded'});
+              await page.getByRole('button', {name:'Open HTTPS page in external browser'}).waitFor({timeout:30000});
+              await page.evaluate(() => { window.open = (...args) => { window.__ugnOpened = args; return null; }; });
+              await page.getByRole('button', {name:'Open HTTPS page in external browser'}).click();
+              const args = await page.evaluate(() => window.__ugnOpened);
+              if (JSON.stringify(args) !== JSON.stringify(['https://word.cloud.microsoft/','_blank','noopener,noreferrer'])) throw new Error('Unsafe or incorrect external browser action');
             } finally { await browser.close(); }
           })().catch(error => { console.error(error); process.exitCode = 1; });
           JS
