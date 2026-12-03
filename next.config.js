@@ -44,6 +44,7 @@ const nextConfig = {
     },
   ],
   basePath: process.env.UGN_BASE_PATH || "",
+  env: { NEXT_PUBLIC_UGN_BASE_PATH: process.env.UGN_BASE_PATH || "" },
   output: "export",
   productionBrowserSourceMaps: false,
   reactCompiler: true,
