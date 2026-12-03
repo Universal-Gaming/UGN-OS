@@ -18,6 +18,7 @@ import {
   Refresh,
   Stop,
 } from "components/apps/Browser/NavigationIcons";
+import UgnWebApp, { isUgnWebApp } from "components/apps/Browser/UgnWebApp";
 import StyledBrowser from "components/apps/Browser/StyledBrowser";
 import useBookmarkMenu from "components/apps/Browser/useBookmarkMenu";
 import useHistoryMenu from "components/apps/Browser/useHistoryMenu";
@@ -85,6 +86,7 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [loading, setLoading] = useState(false);
   const [srcDoc, setSrcDoc] = useState("");
+  const [webApp, setWebApp] = useState("");
   const changeHistory = (step: number): void => {
     moveHistory(step);
 
@@ -136,6 +138,7 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
         (await exists(addressInput));
 
       setLoading(true);
+      setWebApp("");
       if (isHtml) setSrcDoc((await readFile(addressInput)).toString());
       setIcon(id, processDirectory.Browser.icon);
 
@@ -324,11 +327,9 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
           setSrcDoc(newSrcDoc);
           prependFileToTitle(newTitle);
         } else {
-          const externalOnly = processedUrl.protocol === "https:" &&
-            /(?:^|\.)(?:youtube\.com|youtu\.be|discord\.com|discord\.gg|github\.com|universalgaming\.us|microsoft\.com|microsoft365\.com|office\.com|live\.com|onenote\.com)$/i.test(processedUrl.hostname);
-
-          if (externalOnly) {
-            setSrcDoc('<!doctype html><html lang="en"><meta charset="utf-8"><title>UGN OS Web App</title><body style="background:#10142a;color:#e8f8ff;font:16px system-ui;padding:32px"><h1>UGN OS Web App</h1><p>This service may require a top-level browser for secure sign-in.</p><p>Use the external browser button in the toolbar to continue.</p></body></html>');
+          if (isUgnWebApp(processedUrl)) {
+            setSrcDoc("");
+            setWebApp(processedUrl.href);
             prependFileToTitle(processedUrl.hostname);
             setLoading(false);
             return;
@@ -500,6 +501,7 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
           </Button>
         ))}
       </nav>
+      {webApp && <UgnWebApp key={webApp} url={webApp} />}
       <iframe
         ref={iframeRef}
         // Only the page content is busy while loading; the toolbar stays
@@ -521,6 +523,7 @@ const Browser: FC<ComponentProcessProps> = ({ id }) => {
           if (loading) setLoading(false);
         }}
         srcDoc={srcDoc || undefined}
+        style={webApp ? { display: "none" } : undefined}
         title={process.title}
         {...IFRAME_CONFIG}
         credentialless={supportsCredentialless ? "credentialless" : undefined}
