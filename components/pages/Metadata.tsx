@@ -10,7 +10,7 @@ import {
   isDynamicIcon,
 } from "utils/functions";
 
-const { alias, author, description } = PACKAGE_DATA;
+const { alias, author } = PACKAGE_DATA;
 
 const PreloadIcons: FC = () => (
   <>
@@ -51,12 +51,18 @@ const Metadata: FC = () => {
         content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, interactive-widget=resizes-content"
         name="viewport"
       />
-      <meta content={description} name="description" />
-      <meta content={alias} property="og:title" />
+      <meta content="Explore UGN OS, a desktop-inspired browser environment with interactive apps and tools from Universal Gaming Network." name="description" />
+      <link href="https://os.universalgaming.us/" rel="canonical" />
+      <meta content="index, follow, max-image-preview:large" name="robots" />
+      <meta content="UGN OS — Browser Desktop Environment" property="og:title" />
       <meta content="website" property="og:type" />
-      <meta content={author.url} property="og:url" />
-      <meta content={`${author.url}/screenshot.png`} property="og:image" />
-      <meta content={description} property="og:description" />
+      <meta content="https://os.universalgaming.us/" property="og:url" />
+      <meta content="https://projects.universalgaming.us/social-preview-v3.png" property="og:image" />
+      <meta content="summary_large_image" name="twitter:card" />
+      <meta content="UGN OS — Browser Desktop Environment" name="twitter:title" />
+      <meta content="Explore UGN OS, a desktop-inspired browser environment with interactive apps and tools from Universal Gaming Network." name="twitter:description" />
+      <meta content="https://projects.universalgaming.us/social-preview-v3.png" name="twitter:image" />
+      <meta content="Explore UGN OS, a desktop-inspired browser environment with interactive apps and tools from Universal Gaming Network." property="og:description" />
       <link
         href={`${author.url}/rss.xml`}
         rel="alternate"
