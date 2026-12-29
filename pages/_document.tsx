@@ -52,7 +52,7 @@ class Document extends NextDocument {
             <span id="ugn-visit-fallback" role="status">Visits: …</span>
             <img alt="Total page visits, including repeat visits" height={20} id="ugn-visit-badge" referrerPolicy="no-referrer" hidden />
           </span>
-          <script defer src="./ugn-visits.js" />
+          <script src="./ugn-visits.js" defer />
           <NextScript />
         </body>
       </Html>
