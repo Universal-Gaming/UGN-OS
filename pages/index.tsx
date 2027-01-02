@@ -19,7 +19,25 @@ const Index: FC = () => {
   return (
     <Desktop>
       <Taskbar />
-      <a href="https://brain.universalgaming.us/" target="_blank" rel="noopener noreferrer" style={{ position: "fixed", top: 44, right: 8, zIndex: 3, padding: "6px 10px", borderRadius: 6, background: "#10162a", color: "#e6edff", fontSize: 12, textDecoration: "underline" }}>UGN Brain ↗</a>
+      <a
+        href="https://brain.universalgaming.us/"
+        rel="noopener noreferrer"
+        style={{
+          background: "#10162a",
+          borderRadius: 6,
+          color: "#e6edff",
+          fontSize: 12,
+          padding: "6px 10px",
+          position: "fixed",
+          right: 8,
+          textDecoration: "underline",
+          top: 44,
+          zIndex: 3,
+        }}
+        target="_blank"
+      >
+        UGN Brain ↗
+      </a>
       <AppsLoader />
     </Desktop>
   );
