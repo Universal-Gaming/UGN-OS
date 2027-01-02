@@ -23,13 +23,13 @@ const Index: FC = () => {
         href="https://brain.universalgaming.us/"
         rel="noopener noreferrer"
         style={{
+          alignItems: "center",
           background: "linear-gradient(125deg,#111e3d,#2a1650)",
           border: "1px solid #67dfff99",
           borderRadius: 9,
+          boxSizing: "border-box",
           color: "#e7faff",
           display: "inline-flex",
-          alignItems: "center",
-          boxSizing: "border-box",
           fontSize: 12,
           fontWeight: 700,
           minHeight: 36,
