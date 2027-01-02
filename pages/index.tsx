@@ -23,20 +23,26 @@ const Index: FC = () => {
         href="https://brain.universalgaming.us/"
         rel="noopener noreferrer"
         style={{
-          background: "#10162a",
-          borderRadius: 6,
-          color: "#e6edff",
+          background: "linear-gradient(125deg,#111e3d,#2a1650)",
+          border: "1px solid #67dfff99",
+          borderRadius: 9,
+          color: "#e7faff",
+          display: "inline-flex",
+          alignItems: "center",
+          boxSizing: "border-box",
           fontSize: 12,
+          fontWeight: 700,
+          minHeight: 36,
           padding: "6px 10px",
           position: "fixed",
           right: 8,
-          textDecoration: "underline",
+          textDecoration: "none",
           top: 44,
           zIndex: 3,
         }}
         target="_blank"
       >
-        UGN Brain ↗
+        UGN Studios Brain ↗
       </a>
       <AppsLoader />
     </Desktop>
